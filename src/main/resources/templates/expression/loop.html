@@ -7,7 +7,9 @@
 <body>
 <p>회원 목록</p>
 <table>
-    <tr th:each="member : ${members}">
+    <tr th:each="member, itertation : ${members}"
+        th:style="${itertation.odd}?'background-color: lightgray;'">
+        <td th:text="${itertation.count}">iteration</td>
         <td th:text="${member.name}">윤서준</td>
         <td th:text="${member.email}">SeojunYoon@hanbit.co.kr</td>
         <td th:text="${member.age}">10</td>
